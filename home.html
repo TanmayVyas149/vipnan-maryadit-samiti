@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vipnan Sangh Employees Cooperative Credit Society</title>
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  html {
+    scroll-behavior: smooth; /* smooth scrolling */
+  }
+  body {
+    font-family: "Poppins", sans-serif;
+    background-color: #f8fafc;
+  }
+
+  /* Navbar */
+  .navbar-custom {
+    background: linear-gradient(90deg, #003366, #0059b3);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+  .navbar-brand img {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+  }
+  .society-name {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ffdd33;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+  }
+  .nav-link {
+    color: white !important;
+    font-weight: 500;
+    position: relative;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background-color: #ffcc00;
+    transition: width 0.3s ease;
+  }
+  .nav-link:hover::after { width: 100%; }
+
+  .login-btn {
+    background-color: #ffb400;
+    color: #003366;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+  }
+  .login-btn:hover {
+    background-color: #ffc94d;
+    color: #003366;
+    transform: scale(1.05);
+  }
+  .language-btns button {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    margin-left: 5px;
+  }
+  .language-btns button:hover { color: #ffcc00; }
+
+  /* Marquee Slider */
+  .marquee-slider {
+    width: 100%;
+    overflow: hidden;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    background-color: #f0f0f0;
+  }
+  .marquee-track {
+    display: flex;
+    width: calc(200%);
+    animation: marquee 80s linear infinite;
+  }
+  .marquee-track img { width: 10%; object-fit: cover; flex-shrink: 0; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  @media(max-width:900px){ .marquee-track img{ width:20%; } .society-name{ font-size:1.25rem; } }
+  @media(max-width:500px){ .marquee-track img{ width:40%; } .society-name{ font-size:1rem; } }
+
+  /* Hero */
+  .hero { position: relative; background: url('hero-bg.jpg') center/cover no-repeat; min-height: 450px; display:flex; align-items:center; justify-content:center; }
+  .hero .container { position: relative; z-index: 2; text-align:center; }
+  .hero h1 { font-size:2.5rem; color:#ffd700; font-weight:900; text-shadow:3px 3px 10px rgba(0,0,0,0.8); }
+  .hero p { font-size:1.3rem; max-width:700px; margin:auto; color:#ffffffcc; text-shadow:2px 2px 8px rgba(0,0,0,0.7); }
+  .hero .cta .btn { padding:14px 32px; font-weight:700; border-radius:30px; transition: all 0.3s ease; }
+  .hero .btn-warning { background-color:#ffb400; border-color:#ffb400; color:#003366; }
+  .hero .btn-warning:hover { background-color:#ffc94d; color:#003366; transform:scale(1.05); }
+  .hero .btn-outline-light { border:2px solid #ffd700; color:#ffd700; background-color: rgba(0,0,0,0.2); }
+  .hero .btn-outline-light:hover { background-color:#ffd700; color:#003366; transform:scale(1.05); }
+
+  /* Objectives */
+  #objectives h2 { text-transform:uppercase; letter-spacing:1px; color:#003366; margin-bottom:40px; }
+  #objectives .card { transition: transform 0.3s ease, box-shadow 0.3s ease; border-radius:15px; }
+  #objectives .card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+  #objectives .card-title { color:#0059b3; margin-bottom:10px; }
+  #objectives .card-text { color:#555; font-size:0.95rem; }
+
+  /* Notices */
+  #notices h2 { text-transform:uppercase; letter-spacing:1px; color:#003366; margin-bottom:30px; }
+  .notice-item { padding:15px 20px; border-radius:10px; margin-bottom:15px; transition: transform 0.3s ease, box-shadow 0.3s ease; cursor: default; }
+  .notice-item:hover { transform:translateY(-4px); box-shadow:0 6px 15px rgba(0,0,0,0.15); }
+
+  /* About */
+  #about h2 { text-transform:uppercase; letter-spacing:1px; color:#003366; }
+  #about p { line-height:1.6; font-size:1.1rem; color:#333; }
+
+  /* Footer */
+  footer { background-color:#003366; color:white; padding-top:50px; padding-bottom:20px; }
+  footer a { color:white; text-decoration:none; transition: color 0.3s ease, text-decoration 0.3s ease; }
+  footer a:hover { color:#ffc94d; text-decoration:underline; }
+  footer .btn-warning { background-color:#ffb400; border-color:#ffb400; color:#003366; font-weight:700; transition:all 0.3s ease; }
+  footer .btn-warning:hover { background-color:#ffc94d; transform:scale(1.05); }
+
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="#home">
+      <img src="logo.jpg" alt="Society Logo">
+      <span class="society-name ms-3">Vipnan Sangh Employees<br>Cooperative Credit Society</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#objectives">Objectives</a></li>
+        <li class="nav-item"><a class="nav-link" href="#notices">Notices</a></li>
+        <li class="nav-item"><a class="btn login-btn ms-3" href="#portal">Login</a></li>
+        <li class="nav-item d-flex align-items-center ms-3 language-btns">
+          <button>English</button> | <button>हिंदी</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Marquee Slider -->
+<div class="marquee-slider" id="home">
+  <div class="marquee-track">
+    <img src="image1.jpeg" alt="Slide 1">
+    <img src="2.jpeg" alt="Slide 2">
+    <img src="3.jpeg" alt="Slide 3">
+    <img src="4.jpeg" alt="Slide 4">
+    <img src="5.jpeg" alt="Slide 5">
+    <img src="6.jpeg" alt="Slide 6">
+    <img src="7.jpeg" alt="Slide 7">
+    <img src="8.jpeg" alt="Slide 8">
+    <img src="9.jpeg" alt="Slide 9">
+    <img src="10.jpeg" alt="Slide 10">
+    <!-- duplicate for loop -->
+    <img src="image1.jpeg" alt="Slide 1">
+    <img src="2.jpeg" alt="Slide 2">
+    <img src="3.jpeg" alt="Slide 3">
+    <img src="4.jpeg" alt="Slide 4">
+    <img src="5.jpeg" alt="Slide 5">
+    <img src="6.jpeg" alt="Slide 6">
+    <img src="7.jpeg" alt="Slide 7">
+    <img src="8.jpeg" alt="Slide 8">
+    <img src="9.jpeg" alt="Slide 9">
+    <img src="10.jpeg" alt="Slide 10">
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero py-5 text-center text-white">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Growth • Trust • Accountability</h1>
+    <p class="lead mt-3 mb-4 text-primary">
+      Maryadit Samiti provides members with digital tools for transparent contribution tracking, responsible loan management, and robust governance reporting.
+    </p>
+    <div class="cta">
+      <a href="#portal" class="btn btn-warning btn-lg me-3">Member Login</a>
+      <a href="#objectives" class="btn btn-outline-light btn-lg">Explore Objectives</a>
+    </div>
+  </div>
+</section>
+
+<section id="objectives" class="py-5" style="background-color: #e6f0fa;">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-5">Our Key Objectives</h2>
+    <div class="row justify-content-center g-4">
+
+      <!-- Top row: 3 cards -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+          <h5 class="card-title fw-bold">Centralized Repository</h5>
+          <p class="card-text">Secure digital storage for member records and documents.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+          <h5 class="card-title fw-bold">Monthly Contributions</h5>
+          <p class="card-text">Automated ledger, reminders, and payment reconciliation.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+          <h5 class="card-title fw-bold">Loan Management</h5>
+          <p class="card-text">End-to-end loan lifecycle with recovery tracking.</p>
+        </div>
+      </div>
+
+      <!-- Middle row: 2 cards centered -->
+      <div class="col-md-6 col-lg-4 offset-lg-2">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+          <h5 class="card-title fw-bold">Budgeting & Reporting</h5>
+          <p class="card-text">Plan budgets and generate audit-ready reports.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0 text-center p-3">
+          <h5 class="card-title fw-bold">Secure Roles</h5>
+          <p class="card-text">Granular permissions for admin, accountant, auditor, and member.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Notices -->
+<section id="notices" class="py-5 bg-white">
+  <div class="container">
+    <h2 class="text-center fw-bold mb-4">Notices & Announcements</h2>
+    <div class="list-group mx-auto" style="max-width:800px;">
+      <div class="list-group-item notice-item d-flex justify-content-between align-items-start">
+        <span class="badge bg-primary me-3">01 Sep 2025</span>
+        <div>Contribution deadline extended to 10th Sept 2025.</div>
+      </div>
+      <div class="list-group-item notice-item d-flex justify-content-between align-items-start">
+        <span class="badge bg-primary me-3">20 Aug 2025</span>
+        <div>AGM scheduled on 20th Oct 2025.</div>
+      </div>
+      <div class="list-group-item notice-item d-flex justify-content-between align-items-start">
+        <span class="badge bg-primary me-3">10 Aug 2025</span>
+        <div>New small entrepreneur loan scheme announced.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="py-5" style="background-color:#f0f8ff;">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+        <img src="logo.jpg" alt="Society Logo" class="img-fluid rounded shadow" style="max-height:320px; width:auto;">
+      </div>
+      <div class="col-lg-6">
+        <h2 class="fw-bold">About Maryadit Samiti</h2>
+        <p class="mt-3">
+          Founded to strengthen the financial discipline of our community, Maryadit Samiti offers a trustworthy system for managing member contributions, loans, and governance. We prioritize transparency, ease of use, and security.
+        </p>
+        <a href="#portal" class="btn btn-warning mt-3 fw-bold">Access Portal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold text-warning mb-3">Contact</h5>
+        <p>123, Community Center, Bhopal, MP</p>
+        <p>Email: <a href="mailto:info@maryaditsamiti.org">info@maryaditsamiti.org</a></p>
+        <p>Phone: <a href="tel:+919876543210">+91 9876543210</a></p>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold text-warning mb-3">Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#membership">Membership Form</a></li>
+          <li><a href="#loan">Loan Application</a></li>
+          <li><a href="#objectives">Objectives</a></li>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4 mb-4">
+        <h5 class="fw-bold text-warning mb-3">Subscribe</h5>
+        <p>Get latest updates and news directly in your inbox.</p>
+        <form class="d-flex flex-column flex-sm-row" onsubmit="return false;">
+          <input type="email" class="form-control mb-2 mb-sm-0 me-sm-2" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn-warning">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <hr class="border-light">
+    <p class="text-center mb-0">&copy; 2025 Maryadit Samiti. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
